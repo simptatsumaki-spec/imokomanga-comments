@@ -1,1 +1,50 @@
 
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comentarios ImokoManga</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 15px;
+  background: #fff;
+  color: #222;
+}
+main {
+  max-width: 900px;
+  margin: auto;
+}
+</style>
+</head>
+<body>
+<main>
+<h2>Comentarios de ImokoManga</h2>
+<div id="disqus_thread"></div>
+</main>
+
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const manga = params.get("manga") || "general";
+  const chapter = params.get("chapter") || "general";
+  const title = params.get("title") || manga + " - " + chapter;
+
+  window.disqus_config = function () {
+    this.page.url = location.href;
+    this.page.identifier =
+      "imokomanga:" + manga + ":" + chapter;
+    this.page.title = title;
+  };
+
+  const script = document.createElement("script");
+  script.src = "https://eypa.disqus.com/embed.js";
+  script.async = true;
+  document.body.appendChild(script);
+})();
+</script>
+</body>
+</html>
